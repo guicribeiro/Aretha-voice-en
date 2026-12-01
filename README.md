@@ -2,7 +2,7 @@
 
 **Local English voice dictation for Windows, macOS, and Linux.** The English edition is an independent application and data store. It does not replace the Portuguese edition.
 
-> **Development preview - v0.1.0-alpha.1.** Source code and automated checks are prepared locally. Native microphone, packaged app, and model comparison checks have not yet passed on the target computers. No installer or public release is provided here.
+> **Development preview - v0.1.0-alpha.1.** This public repository contains source code and automated checks. Native microphone, packaged app, and model comparison checks have not yet passed on the target computers. No installer or GitHub release artifact is available yet.
 
 ## What it does
 
@@ -99,4 +99,5 @@ See CHANGELOG.md for the local alpha scope. Review component licenses in THIRD-P
 ## Related edition
 
 The existing Portuguese edition is maintained separately at https://github.com/guicribeiro/Aretha-voice-pt. This directory is a new English implementation and does not update or install either edition.
+
 
