@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aretha Voice EN</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div><h1>Aretha Voice EN</h1><p>English dictation, processed on your device</p></div>
+      </header>
+      <section class="status-card" aria-live="polite">
+        <span class="status-dot" id="status-dot"></span>
+        <p id="status">Loading...</p>
+      </section>
+      <button id="model-setup" class="model-setup" type="button">Download English model (about 135 MiB)</button>
+      <p class="model-note">One-time download from the sherpa-onnx project. The app checks its SHA-256 before saving it; dictation works offline afterward.</p>
+      <div class="field-heading">
+        <label class="field-label" for="device">Microphone</label>
+        <button id="refresh-devices" class="text-button" type="button">Refresh</button>
+      </div>
+      <select id="device"><option value="">Choose a microphone</option></select>
+      <label class="setting-row"><input id="start-at-login" type="checkbox" />
+        <span>Start Aretha Voice EN when I sign in</span>
+      </label>
+      <section class="shortcut-settings" aria-labelledby="shortcut-title">
+        <h2 id="shortcut-title">Global shortcuts</h2>
+        <div class="shortcut-grid">
+          <label for="shortcut-toggle">Start / stop</label>
+          <input id="shortcut-toggle" type="text" maxlength="80" spellcheck="false" />
+          <label for="shortcut-cancel">Cancel</label>
+          <input id="shortcut-cancel" type="text" maxlength="80" spellcheck="false" />
+        </div>
+        <button id="save-shortcuts" class="text-button" type="button">Save shortcuts</button>
+      </section>
+      <div class="actions">
+        <button id="toggle" class="primary"><span>Start dictation</span><kbd id="toggle-key">Alt+Shift+A</kbd></button>
+        <button id="cancel" class="secondary"><span>Cancel</span><kbd id="cancel-key">Alt+Shift+X</kbd></button>
+      </div>
+      <p class="privacy-note">Your audio stays on this device. Review the transcript before copying it. On Wayland, keep the app window visible so you can stop or cancel.</p>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>

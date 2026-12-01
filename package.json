@@ -1,0 +1,65 @@
+{
+  "name": "aretha-voice-en",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "Private, offline English voice dictation for Windows, macOS, and Linux",
+  "main": "src/main.js",
+  "author": "Aretha",
+  "license": "MIT",
+  "engines": { "node": ">=22.0.0" },
+  "desktopName": "com.aretha.voiceen",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "start": "electron .",
+    "prepare:runtime": "node scripts/prepare-runtime.cjs",
+    "dist:win": "electron-builder --win nsis --publish never",
+    "dist:mac": "electron-builder --mac dmg zip --publish never",
+    "dist:linux": "electron-builder --linux AppImage deb --publish never"
+  },
+  "dependencies": {
+    "sherpa-onnx-node": "2.0.3"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "com.aretha.voiceen",
+    "productName": "Aretha Voice EN",
+    "asarUnpack": ["node_modules/sherpa-onnx-*"],
+    "directories": { "output": "release" },
+    "files": ["src/**/*", "package.json"],
+    "npmRebuild": true,
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "Aretha-Voice-EN-${version}-Windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aretha Voice EN"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Aretha Voice EN uses your microphone to transcribe speech locally."
+      }
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Utility",
+      "syncDesktopName": true,
+      "desktop": {
+        "entry": {
+          "Name": "Aretha Voice EN",
+          "Comment": "Local English voice dictation",
+          "StartupWMClass": "com.aretha.voiceen"
+        }
+      }
+    }
+  }
+}
